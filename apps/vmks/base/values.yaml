@@ -2119,6 +2119,11 @@ defaultDatasources:
 grafana:
   enabled: true
   # all values for grafana helm chart can be specified here
+  # admin credentials come from Azure Key Vault via ExternalSecret (overlays/learning/grafana-secrets.yaml)
+  admin:
+    existingSecret: grafana-admin-credentials
+    userKey: admin-user
+    passwordKey: admin-password
   sidecar:
     datasources:
       enabled: true

@@ -3,3 +3,4 @@ kind: Kustomization
 namespace: vmks
 resources:
 - ../../base
+- grafana-secrets.yaml
