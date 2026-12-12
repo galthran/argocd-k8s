@@ -1,0 +1,11 @@
+{
+  "appName": "vmks",
+  "userGivenName": "vmks",
+  "destNamespace": "vmks",
+  "destServer": "https://kubernetes.default.svc",
+  "srcPath": "apps/vmks/overlays/learning",
+  "srcRepoURL": "https://github.com/galthran/argocd-k8s.git",
+  "srcTargetRevision": "",
+  "labels": null,
+  "annotations": null
+}
