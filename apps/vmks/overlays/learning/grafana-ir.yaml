@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: grafana-ir
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`grafana.stonehold.local`)
+      services:
+        - name: vmks-grafana
+          namespace: vmks
+          kind: Service
+          port: 80
+  tls: {}

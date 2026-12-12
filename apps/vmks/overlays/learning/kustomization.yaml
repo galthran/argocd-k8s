@@ -4,3 +4,5 @@ namespace: vmks
 resources:
 - ../../base
 - grafana-secrets.yaml
+- grafana-ir.yaml
+- vmui-ir.yaml

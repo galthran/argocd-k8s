@@ -1,0 +1,56 @@
+# Basic auth credentials for vmui, from Azure Key Vault (kv-learning-vkms).
+# Traefik reads plain username/password from secrets of type kubernetes.io/basic-auth.
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: vmui-basic-auth
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretStoreRef:
+    name: kv-learning-vkms-secret-store
+    kind: SecretStore
+  refreshInterval: 1h
+  target:
+    name: vmui-basic-auth
+    template:
+      type: kubernetes.io/basic-auth
+      metadata:
+        labels:
+          managed-by: external-secrets
+  data:
+    - secretKey: username
+      remoteRef:
+        key: vmui-user
+    - secretKey: password
+      remoteRef:
+        key: vmui-password
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: vmui-basic-auth
+spec:
+  basicAuth:
+    secret: vmui-basic-auth
+    removeHeader: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vmui-ir
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`vmui.stonehold.local`)
+      middlewares:
+        - name: vmui-basic-auth
+      services:
+        # Service created by the VM operator for the VMSingle CR
+        - name: vmsingle-vmks-victoria-metrics-k8s-stack
+          namespace: vmks
+          kind: Service
+          port: 8428
+  tls: {}
