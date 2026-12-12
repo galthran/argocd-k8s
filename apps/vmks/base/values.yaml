@@ -59,6 +59,10 @@ victoria-metrics-operator:
   serviceMonitor:
     enabled: true
   admissionWebhooks:
+    # Disabled: helm template (used by ArgoCD) can't lookup the existing TLS secret, so the webhook
+    # cert/CA was regenerated on every render and the app was permanently OutOfSync.
+    # Re-enable with certManager.enabled: true once cert-manager is installed.
+    enabled: false
     # -- Default the validating webhook `failurePolicy` to `Ignore` so the stack can be installed/upgraded in a single pass without races against the operator's webhook server. Override to `Fail` for strict validation once the operator is in steady state.
     policy: Ignore
   operator:
