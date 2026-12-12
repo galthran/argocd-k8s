@@ -1,4 +1,22 @@
+# https://kubectl.docs.kubernetes.io/guides/introduction/kustomize/
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-resources:
-- ../../../helm-support/
+commonAnnotations:
+  argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+#  argocd.argoproj.io/sync-wave: "10"
+# resources:
+#  - res1.yaml
+# https://kubectl.docs.kubernetes.io/references/kustomize/builtins/#_helmchartinflationgenerator_
+helmCharts:
+  - name: victoria-metrics-k8s-stack
+    includeCRDs: true
+    releaseName: vmks
+    namespace: vmks
+    # the version of chart not the appVersion
+    version: 0.100.2
+    repo: https://victoriametrics.github.io/helm-charts
+    valuesMerge: merge
+    valuesFile: values.yaml
+#     if needed
+#     additionalValuesFiles:
+#      - abc-values.yaml
